@@ -1,7 +1,25 @@
 ---
+# Everything here comes from Git, so that the checks do not need galaxy.ansible.com.
 roles:
-  - src: geerlingguy.docker
-  - src: geerlingguy.pip
+  - name: geerlingguy.docker
+    src: git+https://github.com/geerlingguy/ansible-role-docker.git
+    version: 8.0.1
+  - name: geerlingguy.pip
+    src: git+https://github.com/geerlingguy/ansible-role-pip.git
+    version: 3.1.2
 
 collections:
   - name: community.docker
+    type: git
+    source: https://github.com/ansible-collections/community.docker.git
+    version: 5.4.1
+  # The ansible package brings the next two, ansible-core does not: community.docker depends on
+  # the first one, and the docker driver of molecule asks for the second one.
+  - name: community.library_inventory_filtering_v1
+    type: git
+    source: https://github.com/ansible-collections/community.library_inventory_filtering.git
+    version: 1.1.5
+  - name: ansible.posix
+    type: git
+    source: https://github.com/ansible-collections/ansible.posix.git
+    version: 2.2.2
