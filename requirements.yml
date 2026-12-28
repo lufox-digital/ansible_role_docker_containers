@@ -12,7 +12,7 @@ collections:
   - name: community.docker
     type: git
     source: https://github.com/ansible-collections/community.docker.git
-    version: 5.4.1
+    version: 5.4.2
   # The ansible package brings the next two, ansible-core does not: community.docker depends on
   # the first one, and the docker driver of molecule asks for the second one.
   - name: community.library_inventory_filtering_v1
