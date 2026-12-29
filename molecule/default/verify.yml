@@ -18,6 +18,17 @@
           - "item.exists"
           - "item.exists and item.container.State.Status == 'running'"
 
+    - name: "Hardening assertions"
+      loop: "{{ status.results }}"
+      ansible.builtin.assert:
+        that:
+          - item.container.HostConfig.ReadonlyRootfs == hardened
+          - (item.container.HostConfig.CapDrop or []) == (['ALL'] if hardened else [])
+          - (item.container.HostConfig.SecurityOpt or []) == (['no-new-privileges'] if hardened else [])
+      when: item.exists
+      vars:
+        hardened: "{{ item.item.name == 'hardened' }}"
+
     - name: "Absent container assertions"
       loop: "{{ status.results }}"
       when: (item.item.state | default('started')) == 'absent'
