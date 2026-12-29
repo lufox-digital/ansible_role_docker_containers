@@ -129,6 +129,12 @@ netresearch_docker_containers:
     mounts: []
     # Just like the one in `community.docker.docker_container`
     device_requests: []
+    # Just like the one in `community.docker.docker_container`
+    read_only: bool
+    # Just like the one in `community.docker.docker_container`
+    cap_drop: []
+    # Just like the one in `community.docker.docker_container`
+    security_opts: []
 ```
 
 ### Example:
