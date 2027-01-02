@@ -22,7 +22,9 @@ platforms:
     tmpfs:
       - /run
       - /run/lock
+    keep_volumes: false
     volumes:
+      - /var/lib/docker
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
     groups:
       - containers

@@ -6,9 +6,9 @@
     pip_install_packages:
       - docker
       - 'requests<2.32.0'
-    # Use vfs storage driver to avoid overlay-on-overlay mount failures in DinD
+    # overlay2 works here because /var/lib/docker is a volume (see molecule.yml)
     docker_daemon_options:
-      storage-driver: vfs
+      storage-driver: overlay2
 
   pre_tasks:
     - name: Update cache
